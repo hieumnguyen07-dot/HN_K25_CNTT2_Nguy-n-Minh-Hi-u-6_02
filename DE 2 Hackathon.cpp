@@ -3,9 +3,10 @@
 
 int main() {
 	
-	int arr[MAX] = {11, 10, 15, 16, 17, 18};
+	int arr[MAX];
 	int n = 0;
 	int choice;
+	    do {
 
 			printf("+-----------------------------------------------------MENU-----------------------------------------------------------+\n");
 	        printf("|1.Nhap so luong phan tu va gia tri tung phan tu trong mang                                                          |\n");
@@ -46,6 +47,20 @@ int main() {
             	scanf("%d", arr[n]);
 				break;
 			}
+			
+			case 4: {
+                if (n == 0) {
+                    printf("Mang rong!\n");
+                    break;
+                }
+                int max = arr[0], min = arr[0];
+                for (int i = 1; i < n; i++) {
+                    if (arr[i] > max) max = arr[i];
+                    if (arr[i] < min) min = arr[i];
+                }
+                printf("Gia tri lon nhat trong mang la &d\n", max);
+                break;
+            }
 			
 			case 6: {
                 int pos;
@@ -112,9 +127,8 @@ int main() {
                 if (!found) printf("Khong tim thay %d trong mang!\n", x);
                 break;
             }
-
 	}
+} while(1);
     return 0;
 
 }
-
